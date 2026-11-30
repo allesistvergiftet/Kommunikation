@@ -6,11 +6,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kommunikation" />
-  <meta name="theme-color" content="#0b132b" />
+  <meta name="theme-color" content="#000000" />
   <title>Kommunikation</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b132b'/%3E%3Cpath d='M256 112c-97.2 0-176 66.3-176 148 0 38.6 17.6 73.7 46.5 100.1L104 416l68.7-26.2c25.8 8.3 53.9 12.9 83.3 12.9 97.2 0 176-66.3 176-148S353.2 112 256 112z' fill='%2338bdf8'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b132b'/%3E%3Cpath d='M256 112c-97.2 0-176 66.3-176 148 0 38.6 17.6 73.7 46.5 100.1L104 416l68.7-26.2c25.8 8.3 53.9 12.9 83.3 12.9 97.2 0 176-66.3 176-148S353.2 112 256 112z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23000000'/%3E%3Cpath d='M256 112c-97.2 0-176 66.3-176 148 0 38.6 17.6 73.7 46.5 100.1L104 416l68.7-26.2c25.8 8.3 53.9 12.9 83.3 12.9 97.2 0 176-66.3 176-148S353.2 112 256 112z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23000000'/%3E%3Cpath d='M256 112c-97.2 0-176 66.3-176 148 0 38.6 17.6 73.7 46.5 100.1L104 416l68.7-26.2c25.8 8.3 53.9 12.9 83.3 12.9 97.2 0 176-66.3 176-148S353.2 112 256 112z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link id="manifestLink" rel="manifest" href="" />
 
   <style>
     * {
@@ -32,7 +33,7 @@
 
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -44,13 +45,13 @@
     }
 
     .datetime {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: #cbd5e1;
       font-weight: 500;
     }
 
     .clock {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: #ffffff;
       margin-top: 2px;
@@ -69,7 +70,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 18px 6px;
+      padding: 18px 8px;
       border-radius: 22px;
       text-decoration: none;
       color: #ffffff;
@@ -289,6 +290,7 @@
     </header>
 
     <main class="grid">
+      <!-- Reihe 1: Telegram | Facebook | WhatsApp -->
       <a class="tile" href="tg://resolve" onclick="setTimeout(function(){ window.location.href='https://t.me'; }, 600);">
         <div class="icon-box bg-telegram">
           <svg viewBox="0 0 32 32" fill="#ffffff">
@@ -316,6 +318,7 @@
         <span class="label">WhatsApp</span>
       </a>
 
+      <!-- Reihe 2: SMS | Gmail | Telefon -->
       <a class="tile" href="sms:">
         <div class="icon-box bg-sms">
           <svg viewBox="0 0 32 32" fill="#ffffff">
@@ -346,6 +349,7 @@
         <span class="label">Telefon</span>
       </a>
 
+      <!-- Reihe 3: K3 | K2 | K1 -->
       <a class="tile quick-call" id="sdLink3" href="#settingsDrawer" onclick="handleSpeedDial(event, 3)">
         <div class="icon-box bg-call">
           <svg viewBox="0 0 32 32" fill="#ffffff">
@@ -403,13 +407,57 @@
             <input type="tel" id="inPhone3" placeholder="Nummer 3" />
           </div>
           <button type="button" class="save-btn" onclick="saveContactsToFile()">Speichern</button>
-          <div class="save-status" id="saveStatus">In Datei kontakte.json gespeichert!</div>
+          <div class="save-status" id="saveStatus">In kontakte.json gespeichert!</div>
         </div>
       </div>
     </details>
   </div>
 
   <script>
+    // 1. App-Icon als echtes 512x512 PNG mit schwarzem Hintergrund erzeugen (für Android & iOS Startbildschirm)
+    function generatePngAppIcon() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      // Schwarzer Hintergrund
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Hellblaue Sprechblase zeichnen
+      const path = new Path2D("M256 112c-97.2 0-176 66.3-176 148 0 38.6 17.6 73.7 46.5 100.1L104 416l68.7-26.2c25.8 8.3 53.9 12.9 83.3 12.9 97.2 0 176-66.3 176-148S353.2 112 256 112z");
+      ctx.fillStyle = "#38bdf8";
+      ctx.fill(path);
+
+      const pngDataUrl = canvas.toDataURL("image/png");
+      document.getElementById("faviconLink").href = pngDataUrl;
+      document.getElementById("appleTouchIconLink").href = pngDataUrl;
+
+      // Dynamisches Web-Manifest mit PNG-Icon für Android Chrome
+      const manifest = {
+        name: "Kommunikation",
+        short_name: "Kommunikation",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#000000",
+        theme_color: "#000000",
+        icons: [
+          {
+            src: pngDataUrl,
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("manifestLink").href = URL.createObjectURL(manifestBlob);
+    }
+
+    generatePngAppIcon();
+
+    // 2. Datum & Uhrzeit
     function updateDateTime() {
       const now = new Date();
       const days = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -427,6 +475,7 @@
     updateDateTime();
     setInterval(updateDateTime, 15000);
 
+    // 3. Notizen
     const notesArea = document.getElementById("notesArea");
     const savedNotes = localStorage.getItem("komm_hub_notes");
     if (savedNotes !== null) {
@@ -436,43 +485,45 @@
       localStorage.setItem("komm_hub_notes", notesArea.value);
     });
 
+    // 4. Schnellwahl-Kontakte über kontakte.json + FileHandle/IndexedDB
+    const DB_NAME = "RentnerAppDB";
+    const STORE_NAME = "handles";
+
     function openHandleDB() {
-      return new Promise(function (resolve, reject) {
-        const req = indexedDB.open("RentnerAppDB", 1);
-        req.onupgradeneeded = function () {
-          req.result.createObjectStore("handles");
-        };
-        req.onsuccess = function () { resolve(req.result); };
-        req.onerror = function () { reject(req.error); };
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
     }
 
     async function storeFileHandle(handle) {
       const db = await openHandleDB();
-      return new Promise(function (resolve, reject) {
-        const tx = db.transaction("handles", "readwrite");
-        tx.objectStore("handles").put(handle, "kontakteFile");
-        tx.oncomplete = function () { resolve(); };
-        tx.onerror = function () { reject(tx.error); };
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(handle, "kontakteJson");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
       });
     }
 
     async function getStoredFileHandle() {
       const db = await openHandleDB();
-      return new Promise(function (resolve, reject) {
-        const tx = db.transaction("handles", "readonly");
-        const req = tx.objectStore("handles").get("kontakteFile");
-        req.onsuccess = function () { resolve(req.result || null); };
-        req.onerror = function () { reject(req.error); };
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get("kontakteJson");
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
       });
     }
 
-    function applyContacts(data) {
+    function applyContactsData(data) {
       if (!data) return;
       for (let i = 1; i <= 3; i++) {
-        const entry = data["k" + i] || {};
-        const name = (entry.name || "").trim();
-        const phone = (entry.phone || "").trim();
+        const item = data["k" + i] || {};
+        const name = (item.name || "").trim();
+        const phone = (item.telefon || "").trim();
 
         document.getElementById("inName" + i).value = name;
         document.getElementById("inPhone" + i).value = phone;
@@ -487,57 +538,14 @@
           linkEl.setAttribute("href", "#settingsDrawer");
         }
       }
-    }
-
-    async function saveContactsToFile() {
-      const data = {
-        k1: { name: document.getElementById("inName1").value.trim(), phone: document.getElementById("inPhone1").value.trim() },
-        k2: { name: document.getElementById("inName2").value.trim(), phone: document.getElementById("inPhone2").value.trim() },
-        k3: { name: document.getElementById("inName3").value.trim(), phone: document.getElementById("inPhone3").value.trim() }
-      };
-
-      localStorage.setItem("komm_hub_contacts", JSON.stringify(data));
-      applyContacts(data);
-
-      const jsonText = JSON.stringify(data, null, 2);
-
-      try {
-        if ("showSaveFilePicker" in window) {
-          let handle = await getStoredFileHandle();
-          if (!handle) {
-            handle = await window.showSaveFilePicker({
-              suggestedName: "kontakte.json",
-              types: [{ description: "JSON-Datei", accept: { "application/json": [".json"] } }]
-            });
-            await storeFileHandle(handle);
-          }
-          const writable = await handle.createWritable();
-          await writable.write(jsonText);
-          await writable.close();
-        } else {
-          const blob = new Blob([jsonText], { type: "application/json" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "kontakte.json";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }
-      } catch (e) {
-      }
-
-      const status = document.getElementById("saveStatus");
-      status.style.display = "block";
-      setTimeout(function () {
-        status.style.display = "none";
-        document.getElementById("settingsDrawer").removeAttribute("open");
-      }, 1000);
+      localStorage.setItem("komm_hub_contacts_cache", JSON.stringify(data));
     }
 
     async function autoLoadContacts() {
-      let loaded = false;
+      const cached = localStorage.getItem("komm_hub_contacts_cache");
+      if (cached) {
+        try { applyContactsData(JSON.parse(cached)); } catch (e) {}
+      }
 
       try {
         const handle = await getStoredFileHandle();
@@ -546,37 +554,81 @@
           if (perm === "granted") {
             const file = await handle.getFile();
             const text = await file.text();
-            const parsed = JSON.parse(text);
-            applyContacts(parsed);
-            localStorage.setItem("komm_hub_contacts", JSON.stringify(parsed));
-            loaded = true;
+            applyContactsData(JSON.parse(text));
+            return;
           }
         }
-      } catch (e) {
-      }
+      } catch (e) {}
 
-      if (!loaded) {
+      try {
+        const res = await fetch("kontakte.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          applyContactsData(json);
+        }
+      } catch (e) {}
+    }
+
+    async function saveContactsToFile() {
+      const data = {
+        k1: {
+          name: document.getElementById("inName1").value.trim(),
+          telefon: document.getElementById("inPhone1").value.trim()
+        },
+        k2: {
+          name: document.getElementById("inName2").value.trim(),
+          telefon: document.getElementById("inPhone2").value.trim()
+        },
+        k3: {
+          name: document.getElementById("inName3").value.trim(),
+          telefon: document.getElementById("inPhone3").value.trim()
+        }
+      };
+
+      applyContactsData(data);
+      const jsonString = JSON.stringify(data, null, 2);
+
+      let savedViaPicker = false;
+      if (window.showSaveFilePicker) {
         try {
-          const res = await fetch("kontakte.json", { cache: "no-store" });
-          if (res.ok) {
-            const parsed = await res.json();
-            applyContacts(parsed);
-            localStorage.setItem("komm_hub_contacts", JSON.stringify(parsed));
-            loaded = true;
+          let handle = await getStoredFileHandle();
+          if (!handle) {
+            handle = await window.showSaveFilePicker({
+              suggestedName: "kontakte.json",
+              types: [{
+                description: "JSON-Datei",
+                accept: { "application/json": [".json"] }
+              }]
+            });
+            await storeFileHandle(handle);
           }
-        } catch (e) {
+          const writable = await handle.createWritable();
+          await writable.write(jsonString);
+          await writable.close();
+          savedViaPicker = true;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
         }
       }
 
-      if (!loaded) {
-        const backup = localStorage.getItem("komm_hub_contacts");
-        if (backup) {
-          try {
-            applyContacts(JSON.parse(backup));
-          } catch (e) {
-          }
-        }
+      if (!savedViaPicker) {
+        const blob = new Blob([jsonString], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kontakte.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
       }
+
+      const status = document.getElementById("saveStatus");
+      status.style.display = "block";
+      setTimeout(function () {
+        status.style.display = "none";
+        document.getElementById("settingsDrawer").removeAttribute("open");
+      }, 1000);
     }
 
     function handleSpeedDial(event, index) {
